@@ -22,15 +22,14 @@ class Customer:
         """Uses the existing database connection."""
         self.db = database.db
 
-    def showCustomers(self):
-        """Displays all customer records."""
+    def show_Customers(self):
+        """Returns all customer records."""
         cursor = self.db.cursor()
         cursor.execute("SELECT * FROM Customer")
 
-        for customer in cursor.fetchall():
-            print(customer)
+        return cursor.fetchall()
 
-    def addCustomer(self, name, city):
+    def add_Customer(self, name, city):
         """Adds a new customer to the database."""
         cursor = self.db.cursor()
         sql = "INSERT INTO Customer (CustomerName, City) VALUES (%s, %s)"
@@ -46,13 +45,12 @@ class Delivery:
         """Uses the existing database connection."""
         self.db = database.db
 
-    def showDeliveries(self):
-        """Displays all delivery records."""
+    def show_Deliveries(self):
+        """Returns all delivery records."""
         cursor = self.db.cursor()
         cursor.execute("SELECT * FROM Delivery")
 
-        for delivery in cursor.fetchall():
-            print(delivery)
+        return cursor.fetchall()
             
             
             
