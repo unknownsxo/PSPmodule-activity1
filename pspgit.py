@@ -23,12 +23,11 @@ class Customer:
         self.db = database.db
 
     def show_Customers(self):
-        """Displays all customer records."""
+        """Returns all customer records."""
         cursor = self.db.cursor()
         cursor.execute("SELECT * FROM Customer")
 
-        for customer in cursor.fetchall():
-            print(customer)
+        return cursor.fetchall()
 
     def add_Customer(self, name, city):
         """Adds a new customer to the database."""
@@ -47,12 +46,11 @@ class Delivery:
         self.db = database.db
 
     def show_Deliveries(self):
-        """Displays all delivery records."""
+        """Returns all delivery records."""
         cursor = self.db.cursor()
         cursor.execute("SELECT * FROM Delivery")
 
-        for delivery in cursor.fetchall():
-            print(delivery)
+        return cursor.fetchall()
             
             
             
