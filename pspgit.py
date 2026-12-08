@@ -22,10 +22,10 @@ class Customer:
         """Uses the existing database connection."""
         self.db = database.db
 
-    def show_Customers(self):
+    def show_Customer(self):
         """Returns all customer records."""
         cursor = self.db.cursor()
-        cursor.execute("SELECT * FROM Customer")
+        cursor.execute("SELECT CustomerID, CustomerName")
 
         return cursor.fetchall()
 
@@ -48,7 +48,7 @@ class Delivery:
     def show_Deliveries(self):
         """Returns all delivery records."""
         cursor = self.db.cursor()
-        cursor.execute("SELECT * FROM Delivery")
+        cursor.execute("SELECT DeliveryID")
 
         return cursor.fetchall()
             
