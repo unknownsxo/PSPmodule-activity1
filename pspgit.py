@@ -1,5 +1,5 @@
+import os
 import mysql.connector
-
 
 # CLASS 1 - DATABASE
 class Database:
@@ -8,9 +8,9 @@ class Database:
     def __init__(self):
         """Creates the database connection."""
         self.db = mysql.connector.connect(
-            host="localhost",
-            user="root",
-            database="testDB"
+            host=os.getenv("DB_HOST"),
+            user=os.getenv("DB_USER"),
+            database=os.getenv("DB_NAME")
         )
 
 
